@@ -1,0 +1,11 @@
+# Project manifest read by project-ops. Edit it like any other file (propose_change).
+name: profile
+stack: node
+install: npm install            # run by dev_up (inside the dev container)
+test: npm test --if-present     # run by run_tests
+dev:
+  cmd: npm start                # must listen on 0.0.0.0. Angular: ng serve --host 0.0.0.0 --port 4200 --allowed-hosts .dreaserous.com
+  port: 3000                    # Angular default is 4200
+publish:
+  port: 80                      # port the PUBLISHED container listens on (needs a Dockerfile in the repo root)
+  memory: 512m

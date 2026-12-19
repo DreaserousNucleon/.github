@@ -1,0 +1,17 @@
+{
+  "name": "dev-profile-github-nucleon",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "node",
+  "mounts": ["source=nm-profile-github-nucleon,target=/workspace/node_modules,type=volume"],
+  "postCreateCommand": "sudo chown node:node /workspace/node_modules",
+  "runArgs": [
+    "--name=dev-profile-github-nucleon",
+    "--network=edge",
+    "--memory=2g",
+    "--cpus=2",
+    "--label=ai.managed=true",
+    "--label=ai.project=profile-github-nucleon"
+  ]
+}
